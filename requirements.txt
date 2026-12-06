@@ -1,0 +1,7 @@
+
+duckdb
+polars
+pandas
+pandera
+streamlit
+pytest
