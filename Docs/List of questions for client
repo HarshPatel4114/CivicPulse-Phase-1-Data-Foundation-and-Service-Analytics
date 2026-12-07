@@ -1,0 +1,14 @@
+Does the timer stop when a ticket is marked "resolved" or when it is finally "closed"?
+Which problem types count as the "same issue" for repeat complaints?
+How do we measure waiting time when the files only show the latest status?
+How do we report a month's first-time fix rate before the next seven days finish?
+Do big area-wide outages count against the local area team?
+Why does the October file look different, and how should we handle it?
+Which month has shifted start dates, and how do we fix them?
+What should we do with tickets that show a closed time earlier than the opened time?
+How do we spot repeat complaints when a customer ID is missing?
+What time limit applies when the plan type is blank?
+When two tickets for the same problem come in within an hour, which details do we keep?
+Which items are for installation or billing so we can leave them out?
+Should short and long area names be treated as the same place or different places?
+What reason labels should we use for rows that fail checks and are set aside?
