@@ -50,3 +50,14 @@ Run:
 ```bash
 docker run --rm civicpulse
 ```
+
+# Roles 
+
+There are five roles in the project :
+```
+Loader : Harsh P. Patel
+Checks  : Srushti Masal
+Warehouse : Abhijit Sahoo
+Measures  : Harsh P. Patel
+Dashboard & Report :  Srushti Masal
+```
