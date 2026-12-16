@@ -32,6 +32,35 @@ Install dependencies:
 python -m pip install -r requirements.txt
 ```
 
+## Project Structure
+
+### Folders
+
+| Folder | Contents |
+|---|---|
+| `csv_files/` | Twelve monthly ticket CSV exports and `TB_tickets_targets.csv`, which contains issue-based home and business response-time targets. This input folder is ignored by Git. |
+| `data/` | The source ZIP archive plus generated DuckDB databases. `civicpulse.duckdb` is used by the single-month loader; `civicpulse_warehouse.duckdb` contains the full warehouse. Database files are generated locally and ignored by Git. |
+| `Docs/` | Client discovery material, including the list of questions for the client. |
+| `src/loader/` | Python code for loading one monthly CSV into DuckDB. |
+| `src/warehouse/` | Python code that builds the warehouse from all monthly CSVs and the targets file. |
+| `tests/` | Existing checks for repeat loading and monthly-file loading behavior. |
+| `.github/modernize/.runtime/agent-hooks/` | Repository automation helper scripts and telemetry hooks. |
+| `.venv/` | Local Python virtual environment created during setup; it is not committed. |
+
+### Root files
+
+| File | Purpose |
+|---|---|
+| `run_pipeline.py` | One-command entry point for loading the earliest monthly CSV into `data/civicpulse.duckdb`. |
+| `build_warehouse.py` | One-command entry point for building all warehouse tables. |
+| `open_duckdb_uis.py` | Starts both DuckDB UI servers on ports 4213 and 4214 and opens them in a browser. |
+| `design.md` | Documents the current ticket warehouse schema, source mappings, and data-quality rules. |
+| `requirements.txt` | Python packages used by the project. |
+| `Dockerfile` | Defines the container image and its default pipeline command. |
+| `.dockerignore` | Lists files and folders excluded from Docker build context. |
+| `.gitignore` | Lists local data, database, environment, and tool files excluded from Git. |
+| `README.md` | Setup, pipeline, warehouse, UI, and project documentation. |
+
 ## Run Pipeline
 
 ```bash
@@ -58,6 +87,19 @@ python build_warehouse.py
 The default output is `data/civicpulse_warehouse.duckdb`. To use another
 database file or input directory, pass `--database` or `--input-dir`.
 See `design.md` for the source mappings, validation rules, and table grains.
+
+## Open Both DuckDB UIs
+
+After both database files have been created, run:
+
+```bash
+python open_duckdb_uis.py
+```
+
+This starts the monthly-load database UI at `http://localhost:4213` and the
+full-warehouse database UI at `http://localhost:4214`, then opens both pages
+in your browser. Keep the terminal open while using them; press `Ctrl+C` in
+that terminal to stop both UI servers.
 
 ## Docker
 
