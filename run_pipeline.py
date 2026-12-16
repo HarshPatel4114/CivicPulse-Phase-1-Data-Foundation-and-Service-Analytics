@@ -121,12 +121,10 @@ def load_monthly_files(
 
 
 def main() -> None:
-    with sqlite3.connect(DB_PATH) as conn:
-        summary = load_monthly_files(conn)
-        print(
-            f"CivicPulse pipeline complete: {summary['total_tickets']} tickets loaded "
-            f"across {summary['months_logged']} months."
-        )
+    # The one-command project pipeline loads the earliest monthly CSV into DuckDB.
+    from src.loader.load_monthly import main as load_one_month
+
+    load_one_month()
 
 
 if __name__ == "__main__":
