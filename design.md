@@ -42,6 +42,10 @@ Fatal reasons used by the current build are `MISSING_TICKET_ID`,
 `CLOSED_BEFORE_CREATED`, `MISSING_AREA`, and `DUPLICATE_TICKET_ID`.
 For duplicate IDs, the first source occurrence is retained for analysis and
 later occurrences are rejected. A blank `CLOSED` is allowed for an open ticket.
+Every reject entry has a nonblank `reason_code` and `source_file`. Since one
+source row can have multiple issues, reject-entry count may exceed rejected
+record count. Reconciliation uses distinct rejected `record_id` values:
+`raw_tickets = fact_tickets + distinct rejected records`.
 
 ### `run_log`
 

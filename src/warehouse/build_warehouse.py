@@ -308,7 +308,21 @@ def build_warehouse(input_dir: Path = DEFAULT_INPUT_DIR, database_path: Path = D
     completed_at = datetime.now(timezone.utc).replace(tzinfo=None)
     raw_count = len(frames["raw_tickets"])
     accepted_count = len(frames["fact_tickets"])
-    rejected_count = raw_count - accepted_count
+    raw_record_ids = set(frames["raw_tickets"]["record_id"].tolist())
+    accepted_record_ids = set(frames["fact_tickets"]["record_id"].tolist())
+    rejects = frames["ticket_rejects"]
+    rejected_record_ids = set(rejects["record_id"].tolist())
+    if accepted_record_ids & rejected_record_ids:
+        raise RuntimeError("A source row cannot be both accepted and rejected")
+    if accepted_record_ids | rejected_record_ids != raw_record_ids:
+        raise RuntimeError("Every raw source row must be accepted or rejected")
+    if not rejects.empty and (
+        rejects["reason_code"].eq("").any() or rejects["source_file"].eq("").any()
+    ):
+        raise RuntimeError("Every rejected row must have a reason code and source file")
+    rejected_count = len(rejected_record_ids)
+    if raw_count != accepted_count + rejected_count:
+        raise RuntimeError("Raw, accepted, and rejected row counts do not reconcile")
     source_files = ",".join(sorted(frames["raw_tickets"]["source_file"].unique().tolist()))
 
     connection = duckdb.connect(str(database_path))

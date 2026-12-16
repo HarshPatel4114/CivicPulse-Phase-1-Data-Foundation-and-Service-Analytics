@@ -136,11 +136,11 @@ docker run --rm civicpulse
 
 **Status:** All tasks completed successfully.
 
-### Week 2 - 3/4 Tasks Completed
+### Week 2 - 4/4 Tasks Completed
 
 - [X] Load one monthly file end to end by day 9 with a run log entry recording rows read, loaded and set aside
-- [ ] Set aside failing rows with a reason code in a rejects table, never dropping or correcting them
+- [x] Set aside failing rows with a reason code in a rejects table, never dropping or correcting them
 - [X] Confirm loading the same month twice leaves row counts unchanged, using a repeat-load test
 - [X] Load all twelve monthly files in any order by day 13 with no duplicate rows
 
-**Status:** 3 tasks completed; 1 task remaining.
+**Status:** All 4 tasks completed successfully.
