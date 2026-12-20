@@ -6,8 +6,12 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+import duckdb
+
 ZIP_PATH = Path("data/TB_tickets_Nov25_Oct26.zip")
 DB_PATH = Path("civicpulse.db")
+DUCKDB_PATH = Path("civicpulse.duckdb")
+SQL_DIR = Path("sql")
 
 MONTHLY_FILE_PATTERN = re.compile(r"^TB_tickets_\d{4}_\d{2}\.csv$")
 
@@ -120,11 +124,53 @@ def load_monthly_files(
     return {"total_tickets": total_tickets, "months_logged": total_logged}
 
 
+<<<<<<< HEAD
 def main() -> None:
     # The one-command project pipeline loads the earliest monthly CSV into DuckDB.
     from src.loader.load_monthly import main as load_one_month
 
     load_one_month()
+=======
+def build_models(
+    sqlite_path: Path = DB_PATH,
+    duckdb_path: Path = DUCKDB_PATH,
+    sql_dir: Path = SQL_DIR,
+) -> None:
+    """Copies tickets from SQLite into DuckDB and executes SQL files in dependency order."""
+    sql_files = [
+        "dim_category.sql",
+        "fact_tickets.sql",
+        "daily_tickets.sql",
+    ]
+
+    with duckdb.connect(str(duckdb_path)) as con:
+        con.execute("INSTALL sqlite; LOAD sqlite;")
+        con.execute(f"ATTACH '{sqlite_path.as_posix()}' AS sqlite_db (TYPE SQLITE);")
+        con.execute(
+            "CREATE OR REPLACE TABLE raw_tickets AS SELECT * FROM sqlite_db.tickets;"
+        )
+        con.execute("DETACH sqlite_db;")
+
+        for filename in sql_files:
+            file_path = sql_dir / filename
+            query = file_path.read_text(encoding="utf-8")
+            con.execute(query)
+            print(f"Executed {file_path}")
+
+
+def main() -> None:
+    conn = sqlite3.connect(DB_PATH)
+    try:
+        with conn:
+            summary = load_monthly_files(conn)
+            print(
+                f"CivicPulse pipeline complete: {summary['total_tickets']} tickets loaded "
+                f"across {summary['months_logged']} months."
+            )
+    finally:
+        conn.close()
+    build_models()
+>>>>>>> 7cb46fa (Add documented SQL models and DuckDB build step)
 
 
 if __name__ == "__main__":
