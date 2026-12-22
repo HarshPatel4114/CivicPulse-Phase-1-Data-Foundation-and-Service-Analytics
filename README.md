@@ -129,18 +129,28 @@ docker run --rm civicpulse
 
 ### Week 1 - 4/4 Tasks Completed
 
-- [x] Create a GitHub repo with Python 3.11+ environment, Docker file and one-command pipeline stub
-- [x] Read the client's Business Requirements Document and send the first list of questions to the client contact by day 3
-- [x] Agree the team split of five roles: loader, checks, warehouse, measures, dashboard and report
-- [x] Get the design document approved by day 7, covering DuckDB tables and the row-check reason codes
+
+- [X] Create a GitHub repo with Python 3.11+ environment, Docker file and one-command pipeline stub
+- [X] Read the client's Business Requirements Document and send the first list of questions to the client contact by day 3
+- [X] Agree the team split of five roles: loader, checks, warehouse, measures, dashboard and report
+- [X] Get the design document approved by day 7, covering DuckDB tables and the row-check reason codes
 
 **Status:** All tasks completed successfully.
 
 ### Week 2 - 4/4 Tasks Completed
 
 - [X] Load one monthly file end to end by day 9 with a run log entry recording rows read, loaded and set aside
-- [x] Set aside failing rows with a reason code in a rejects table, never dropping or correcting them
+- [X] Set aside failing rows with a reason code in a rejects table, never dropping or correcting them
 - [X] Confirm loading the same month twice leaves row counts unchanged, using a repeat-load test
 - [X] Load all twelve monthly files in any order by day 13 with no duplicate rows
 
 **Status:** All 4 tasks completed successfully.
+
+### Week 3 - 2/4 Tasks Completed
+
+- [X] Build fact, dimension and daily tables from documented SQL files stored in the repo ·
+- [X] Agree the measure definitions with the client and record the three review figures with a reproducing query.
+- [ ] Publish a Streamlit dashboard with date, category and area filters, a ranked table and trends by day 17.
+- [X] Define volume, median and 90th percentile time to close, open backlog and share closed within the time allowed once each in one module.
+
+**Status:** 
