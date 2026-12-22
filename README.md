@@ -29,7 +29,7 @@ Activate on Windows:
 Install dependencies:
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
 ```
 
 ## Project Structure
@@ -38,12 +38,13 @@ python -m pip install -r requirements.txt
 
 | Folder | Contents |
 |---|---|
-| `csv_files/` | Twelve monthly ticket CSV exports and `TB_tickets_targets.csv`, which contains issue-based home and business response-time targets. This input folder is ignored by Git. |
-| `data/` | The source ZIP archive plus generated DuckDB databases. `civicpulse.duckdb` is used by the single-month loader; `civicpulse_warehouse.duckdb` contains the full warehouse. Database files are generated locally and ignored by Git. |
+| `csv_files/` | Monthly ticket CSV exports and `TB_tickets_targets.csv`, which contains issue-based home and business response-time targets. This input folder is ignored by Git. |
+| `data/` | The source ZIP, local DuckDB databases and `dashboard_tickets.parquet`, the dashboard snapshot. The snapshot is included for hosting. DuckDB database files are ignored by Git. |
 | `Docs/` | Client discovery material, including the list of questions for the client. |
 | `src/loader/` | Python code for loading one monthly CSV into DuckDB. |
 | `src/warehouse/` | Python code that builds the warehouse from all monthly CSVs and the targets file. |
-| `tests/` | Existing checks for repeat loading and monthly-file loading behavior. |
+| `sql/` | SQL models and queries for ticket tables, daily counts and review figures. |
+| `tests/` | Checks for loading, warehouse validation, service measures, dashboard filters and charts, snapshot export and the ASGI entry point. |
 | `.github/modernize/.runtime/agent-hooks/` | Repository automation helper scripts and telemetry hooks. |
 | `.venv/` | Local Python virtual environment created during setup; it is not committed. |
 
@@ -51,14 +52,21 @@ python -m pip install -r requirements.txt
 
 | File | Purpose |
 |---|---|
+| `app.py` | Streamlit ASGI entry point for local use and Python hosting. |
+| `dashboard.py` | Dashboard interface with filters, summary cards, ranked table and daily chart. |
+| `dashboard_data.py` | Loads and filters the snapshot and prepares the dashboard views. |
+| `measures.py` | Shared definitions for the five service measures. |
+| `export_dashboard_data.py` | Exports the dashboard snapshot from the local warehouse. |
 | `run_pipeline.py` | One-command entry point for loading the earliest monthly CSV into `data/civicpulse.duckdb`. |
 | `build_warehouse.py` | One-command entry point for building all warehouse tables. |
 | `open_duckdb_uis.py` | Starts both DuckDB UI servers on ports 4213 and 4214 and opens them in a browser. |
 | `design.md` | Documents the current ticket warehouse schema, source mappings, and data-quality rules. |
-| `requirements.txt` | Python packages used by the project. |
+| `requirements.txt` | Python packages needed to run the dashboard and warehouse tools. |
+| `requirements-dev.txt` | Additional packages for development and testing. |
 | `Dockerfile` | Defines the container image and its default pipeline command. |
 | `.dockerignore` | Lists files and folders excluded from Docker build context. |
 | `.gitignore` | Lists local data, database, environment, and tool files excluded from Git. |
+| `.vercelignore` | Excludes local inputs, databases and development files from Vercel uploads. |
 | `README.md` | Setup, pipeline, warehouse, UI, and project documentation. |
 
 ## Run Pipeline
@@ -87,6 +95,73 @@ python build_warehouse.py
 The default output is `data/civicpulse_warehouse.duckdb`. To use another
 database file or input directory, pass `--database` or `--input-dir`.
 See `design.md` for the source mappings, validation rules, and table grains.
+
+## Streamlit dashboard
+
+### Run locally
+
+Complete the setup above, then run this from the repository root in PowerShell
+without activating the virtual environment.
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+If the virtual environment is already active, use
+
+```powershell
+python -m streamlit run app.py
+```
+
+Open the address printed in the terminal, usually [http://localhost:8501](http://localhost:8501).
+Keep the terminal open while using the dashboard. Press `Ctrl+C` to stop it.
+
+### Use the dashboard
+
+1. In the sidebar, select a start and end **Created date**. Both dates are included.
+2. Select one or more **Category** and **Area** values. Leave either selection empty to include all values for that filter.
+3. Review the five summary cards. The category table ranks matching tickets by volume, and the daily chart shows tickets created each day.
+4. Change any filter to update the cards, table and chart. If no tickets match, broaden the date range or remove selections.
+
+The chart includes days with zero matching tickets. The table breaks volume ties
+alphabetically by category. The five measures come from `measures.py`.
+
+### Refresh the data
+
+The dashboard reads `data/dashboard_tickets.parquet`. After rebuilding the
+warehouse with `python build_warehouse.py`, refresh the snapshot with
+
+```powershell
+python export_dashboard_data.py
+```
+
+The snapshot contains one row per accepted ticket with creation date, category,
+area, state, resolution hours and SLA target hours. It omits ticket IDs and
+customer fields. Review this row-level data before publishing it. Include the
+snapshot in the repository used for hosting.
+
+Close times use valid durations for CLOSED and RESOLVED tickets. The 90th
+percentile uses linear interpolation. Backlog counts tickets currently marked
+OPEN within the selected creation period. The within-target share includes only
+closures with a valid duration and target, and counts equality as within target.
+
+### Hosting
+
+`app.py` exposes a Streamlit ASGI application for Python hosting. Vercel supports
+Python ASGI applications and WebSockets with Fluid compute. WebSocket connections
+are subject to function duration limits. This deployment has not been verified
+on Vercel. After importing the repository, use the Python entry point `app.py`
+and confirm that the snapshot is included. Test the filters and chart from a
+separate browser after deployment. See [Vercel's Python runtime](https://vercel.com/docs/functions/runtimes/python)
+and [WebSocket limits](https://vercel.com/docs/functions/websockets).
+Alternatively, [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+can deploy the app directly.
+
+### Dashboard checks
+
+```powershell
+python -m pytest tests/test_measures.py tests/test_dashboard.py tests/test_dashboard_export.py tests/test_asgi.py -q
+```
 
 ## Open Both DuckDB UIs
 
@@ -146,11 +221,11 @@ docker run --rm civicpulse
 
 **Status:** All 4 tasks completed successfully.
 
-### Week 3 - 2/4 Tasks Completed
+### Week 3 - 4/4 Tasks Completed
 
 - [X] Build fact, dimension and daily tables from documented SQL files stored in the repo ·
 - [X] Agree the measure definitions with the client and record the three review figures with a reproducing query.
-- [ ] Publish a Streamlit dashboard with date, category and area filters, a ranked table and trends by day 17.
+- [X] Publish a Streamlit dashboard with date, category and area filters, a ranked table and trends by day 17.
 - [X] Define volume, median and 90th percentile time to close, open backlog and share closed within the time allowed once each in one module.
 
-**Status:** 
+**Status:** All 4 tasks completed successfully.

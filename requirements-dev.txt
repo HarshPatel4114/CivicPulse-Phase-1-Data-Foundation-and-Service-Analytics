@@ -1,0 +1,4 @@
+-r requirements.txt
+polars
+pandera
+pytest==9.2.0
