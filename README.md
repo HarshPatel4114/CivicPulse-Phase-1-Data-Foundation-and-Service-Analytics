@@ -1,6 +1,8 @@
 
 # CivicPulse - Phase 1: Data Foundation and Service Analytics
 
+[Live deployment](https://civic-pulse-team10.vercel.app/)
+
 ## Requirements
 - Python 3.11+
 - Docker (optional)
