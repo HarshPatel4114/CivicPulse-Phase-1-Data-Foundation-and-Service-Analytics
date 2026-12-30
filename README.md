@@ -45,6 +45,7 @@ python -m pip install -r requirements-dev.txt
 | `src/warehouse/` | Python code that builds the warehouse from all monthly CSVs and the targets file. |
 | `sql/` | SQL models and queries for ticket tables, daily counts and review figures. |
 | `tests/` | Checks for loading, warehouse validation, service measures, dashboard filters and charts, snapshot export and the ASGI entry point. |
+| `report/` | Client findings, report PDF and generated service analytics charts. |
 | `.github/modernize/.runtime/agent-hooks/` | Repository automation helper scripts and telemetry hooks. |
 | `.venv/` | Local Python virtual environment created during setup; it is not committed. |
 
@@ -57,6 +58,7 @@ python -m pip install -r requirements-dev.txt
 | `dashboard_data.py` | Loads and filters the snapshot and prepares the dashboard views. |
 | `measures.py` | Shared definitions for the five service measures. |
 | `export_dashboard_data.py` | Exports the dashboard snapshot from the local warehouse. |
+| `generate_report_charts.py` | Generates four PNG charts from the dashboard snapshot. |
 | `run_pipeline.py` | One-command entry point for loading the earliest monthly CSV into `data/civicpulse.duckdb`. |
 | `build_warehouse.py` | One-command entry point for building all warehouse tables. |
 | `open_duckdb_uis.py` | Starts both DuckDB UI servers on ports 4213 and 4214 and opens them in a browser. |
@@ -69,7 +71,16 @@ python -m pip install -r requirements-dev.txt
 | `.vercelignore` | Excludes local inputs, databases and development files from Vercel uploads. |
 | `README.md` | Setup, pipeline, warehouse, UI, and project documentation. |
 
+## Architecture diagram
+
+The diagram illustrates the monthly ingestion path, warehouse and snapshot
+components, and Streamlit service dashboard. See [Architecture.png](report/Architecture.png).
+
+![CivicPulse architecture](report/Architecture.png)
+
 ## Run Pipeline
+
+**Current note:** `run_pipeline.py` contains unresolved merge markers. Resolve the merge before using this entry point. The full warehouse and dashboard steps below use separate entry points.
 
 ```bash
 python run_pipeline.py
@@ -162,6 +173,40 @@ can deploy the app directly.
 ```powershell
 python -m pytest tests/test_measures.py tests/test_dashboard.py tests/test_dashboard_export.py tests/test_asgi.py -q
 ```
+
+## Client findings report and charts
+
+The Week 4 deliverables are in `report/`.
+
+- [Client findings](report/findings.md) summarizes ticket volume, resolution time, backlog and SLA performance, with reporting caveats and recommendations.
+- [CivicPulse report PDF](report/CIVICPULSE%20Report.pdf) provides the formatted report.
+- [Measure review notes](Docs/review_figures.md) and [review SQL](sql/review_figures.sql) document the review figures and queries.
+
+The chart generator reads `data/dashboard_tickets.parquet` and writes these images.
+
+| Chart | Output |
+|---|---|
+| Ticket status breakdown | [chart_1_ticket_status.png](report/chart_1_ticket_status.png) |
+| Resolution time distribution | [chart_2_resolution_time.png](report/chart_2_resolution_time.png) |
+| Monthly ticket volume | [chart_3_monthly_volume.png](report/chart_3_monthly_volume.png) |
+| Top areas by ticket volume | [chart_4_area_volume.png](report/chart_4_area_volume.png) |
+
+To regenerate the charts from the repository root, install the chart and Parquet
+dependencies in the active environment, then run the generator.
+
+```powershell
+python -m pip install matplotlib pyarrow
+python generate_report_charts.py
+```
+
+The resolution histogram trims durations above the 95th percentile. Its
+median and p90 labels describe the trimmed data. Use the dashboard measures
+for full-distribution close-time statistics. The within-target share applies
+to completed tickets with a valid duration and matching SLA target.
+
+The report and review notes include earlier raw-ingest figures. Reconcile them
+with the intended warehouse and current snapshot before reusing them for a
+new reporting period.
 
 ## Open Both DuckDB UIs
 
