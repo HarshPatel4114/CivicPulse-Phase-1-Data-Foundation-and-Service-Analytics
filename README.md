@@ -1,7 +1,81 @@
 
 # CivicPulse - Phase 1: Data Foundation and Service Analytics
 
-[Live deployment](https://civic-pulse-team10.vercel.app/)
+## Overview
+
+CivicPulse turns monthly support-ticket exports and issue-level SLA targets into a DuckDB warehouse, a Streamlit service dashboard, and a client findings report. The dashboard supports creation-date, category, and area filters.
+
+| Deliverable | Location |
+|---|---|
+| Service dashboard | [Live deployment](https://civic-pulse-team10.vercel.app/) · `dashboard.py` |
+| Warehouse design | [Schema and validation rules](design.md) |
+| Client findings | [Findings](report/findings.md) · [Report PDF](report/CIVICPULSE%20Report.pdf) |
+| Review figures | [Definitions and reconciliation](Docs/review_figures.md) · [SQL](sql/review_figures.sql) |
+
+## Project Roles
+
+| Role | Assigned Member |
+|---|---|
+| Loader | Harsh P. Patel |
+| Checks | Srushti Masal |
+| Warehouse | Harsh P. Patel |
+| Measures | Harsh P. Patel |
+| Dashboard & Report | Harsh P. Patel |
+
+## Commit History
+
+| Username | Commit Message | Commit ID | Date |
+|---|---|---|---|
+| Harsh P. Patel | Final Report Done | [2eaefe5](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/2eaefe536d4525abf0738ec3d52f5634d4fcdd00) | 30 Dec 2026 |
+| Harsh P. Patel | Final Report Done | [ac28ba0](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/ac28ba043c6b36847ff426995ce880712869c49e) | 30 Dec 2026 |
+| Srushti Masa | Add Week 4 report charts | [11ae069](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/11ae069ce0aef534db078e46399d458bb3f86249) | 24 Dec 2026 |
+| Srushti Masa | Complete Week 4 CivicPulse client findings report | [64c73ba](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/64c73baac36f1b1548e0771759a3b73ab10d0131) | 24 Dec 2026 |
+| Srushti Masa | Reconcile raw fact_tickets and accepted dashboard figures | [21ac796](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/21ac7963bccf9b24a03d35faa351c6a63b5156ad) | 24 Dec 2026 |
+| Harsh P. Patel | Publish a Streamlit dashboard with date, category and area filters, a ranked table and trends by day 17. | [7e648cc](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/7e648ccce8d8cae5bd4c8ec425da208556c2902e) | 22 Dec 2026 |
+| Harsh P. Patel | Define volume, median and 90th percentile time to close, open backlog and share closed within the time allowed once each in one module. | [dcd2109](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/dcd210953fb6f743f3647e86f7fb7c50cd0b21e0) | 22 Dec 2026 |
+| Srushti Masa | Add review figures query and measure definitions draft | [3e6bcfe](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/3e6bcfe5276165788fd2f959250219a0cdc6c5f9) | 20 Dec 2026 |
+| Srushti Masa | Add documented SQL models and DuckDB build step | [59e3c49](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/59e3c4925cbde85041e4cf6e489efda1d7495723) | 20 Dec 2026 |
+| Harsh P. Patel | Set aside failing rows with a reason code in a rejects table, never dropping or correcting them | [581c5b4](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/581c5b43030137e010c2c00a8bfecff17c86d9d9) | 16 Dec 2026 |
+| Harsh P. Patel | Loaded Monthly Data and Created python file for duckdb ui | [98aa73d](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/98aa73d000d8cdc5b0c89df0aa34770eee4e2fdc) | 16 Dec 2026 |
+| Harsh P. Patel | Load one monthly file end to end by day 9 with a run log entry recording rows read, loaded and set aside | [d205efc](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/d205efc4f841a4a4f124a14dfe8977c0bd93c740) | 16 Dec 2026 |
+| Srushti Masa | Load all twelve monthly files in any order with run log and duplicate checks | [6060a13](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/6060a136bd6f4b94e339d5dd7f691d08ad5daad0) | 13 Dec 2026 |
+| Srushti Masa | Add repeat-load idempotency test and pytest dependency | [75b5120](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/75b5120ccf8a2bb15ecca97e9a257d86dd1a19dd) | 13 Dec 2026 |
+| Harsh P. Patel | Merge branch 'main' of https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics | [adb44aa](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/adb44aa58f580197f91f521706568d646514e0f3) | 09 Dec 2026 |
+| Harsh P. Patel | Roles are allocated to team members | [f310906](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/f3109062b83a5712c3498716854c323e5a8dcd9e) | 09 Dec 2026 |
+| Srushti Masa | add validation package zip to data folder | [41bbe63](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/41bbe63ff003e21218d82d604bc02ff846c9c84f) | 08 Dec 2026 |
+| Srushti Masa | Merge pull request #1 from HarshPatel4114/task/Questions_list — Added questions for client | [d61395a](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/d61395af0abd6e1b195ccaa6c387b4d80f696540) | 07 Dec 2026 |
+| Srushti Masa | Added questions for client | [6b5abfc](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/6b5abfcc8757edbb370524fcc0177a2c923d28fc) | 07 Dec 2026 |
+| Harsh P. Patel | Configure Python environment and pipeline stub | [d9565f6](https://github.com/HarshPatel4114/CivicPulse-Phase-1-Data-Foundation-and-Service-Analytics/commit/d9565f6161bd66add9723f60587705fa5d0f7f89) | 06 Dec 2026 |
+
+## Weekly Task Completion
+
+### Week 1 - 4/4 Tasks Completed
+
+
+- [X] Create a GitHub repo with Python 3.11+ environment, Docker file and one-command pipeline stub
+- [X] Read the client's Business Requirements Document and send the first list of questions to the client contact by day 3
+- [X] Agree the team split of five roles: loader, checks, warehouse, measures, dashboard and report
+- [X] Get the design document approved by day 7, covering DuckDB tables and the row-check reason codes
+
+**Status:** All tasks completed successfully.
+
+### Week 2 - 4/4 Tasks Completed
+
+- [X] Load one monthly file end to end by day 9 with a run log entry recording rows read, loaded and set aside
+- [X] Set aside failing rows with a reason code in a rejects table, never dropping or correcting them
+- [X] Confirm loading the same month twice leaves row counts unchanged, using a repeat-load test
+- [X] Load all twelve monthly files in any order by day 13 with no duplicate rows
+
+**Status:** All 4 tasks completed successfully.
+
+### Week 3 - 4/4 Tasks Completed
+
+- [X] Build fact, dimension and daily tables from documented SQL files stored in the repo ·
+- [X] Agree the measure definitions with the client and record the three review figures with a reproducing query.
+- [X] Publish a Streamlit dashboard with date, category and area filters, a ranked table and trends by day 17.
+- [X] Define volume, median and 90th percentile time to close, open backlog and share closed within the time allowed once each in one module.
+
+**Status:** All 4 tasks completed successfully.
 
 ## Requirements
 - Python 3.11+
@@ -33,6 +107,40 @@ Install dependencies:
 ```bash
 python -m pip install -r requirements-dev.txt
 ```
+
+## Client findings report and charts
+
+The Week 4 deliverables are in `report/`.
+
+- [Client findings](report/findings.md) summarizes ticket volume, resolution time, backlog and SLA performance, with reporting caveats and recommendations.
+- [CivicPulse report PDF](report/CIVICPULSE%20Report.pdf) provides the formatted report.
+- [Measure review notes](Docs/review_figures.md) and [review SQL](sql/review_figures.sql) document the review figures and queries.
+
+The chart generator reads `data/dashboard_tickets.parquet` and writes these images.
+
+| Chart | Output |
+|---|---|
+| Ticket status breakdown | [chart_1_ticket_status.png](report/chart_1_ticket_status.png) |
+| Resolution time distribution | [chart_2_resolution_time.png](report/chart_2_resolution_time.png) |
+| Monthly ticket volume | [chart_3_monthly_volume.png](report/chart_3_monthly_volume.png) |
+| Top areas by ticket volume | [chart_4_area_volume.png](report/chart_4_area_volume.png) |
+
+To regenerate the charts from the repository root, install the chart and Parquet
+dependencies in the active environment, then run the generator.
+
+```powershell
+python -m pip install matplotlib pyarrow
+python generate_report_charts.py
+```
+
+The resolution histogram trims durations above the 95th percentile. Its
+median and p90 labels describe the trimmed data. Use the dashboard measures
+for full-distribution close-time statistics. The within-target share applies
+to completed tickets with a valid duration and matching SLA target.
+
+The report and review notes include earlier raw-ingest figures. Reconcile them
+with the intended warehouse and current snapshot before reusing them for a
+new reporting period.
 
 ## Project Structure
 
@@ -72,6 +180,45 @@ python -m pip install -r requirements-dev.txt
 | `.gitignore` | Lists local data, database, environment, and tool files excluded from Git. |
 | `.vercelignore` | Excludes local inputs, databases and development files from Vercel uploads. |
 | `README.md` | Setup, pipeline, warehouse, UI, and project documentation. |
+
+## Warehouse design
+
+The full specification is in [CivicPulse Ticket Analytics Design](design.md). The warehouse preserves source rows, records validation failures, and produces accepted ticket facts for reporting.
+
+### Source files
+
+| Input | Fields |
+|---|---|
+| `TB_tickets_YYYY_MM.csv` | `TICKET_ID`, `CREATED`, `CLOSED`, `ISSUE`, `AREA`, `STATE`, `VIA`, `CUST_NAME`, `PHONE`, `CUST_ID`, `PLAN` |
+| `TB_tickets_targets.csv` | `ISSUE`, `HOME_HRS`, `BUSINESS_HRS` |
+
+The target file supplies response-time targets by issue and plan class. It has no penalty rates, monthly caps, or site-level targets, so the warehouse does not calculate financial penalties.
+
+### Warehouse tables
+
+| Table | Grain and purpose |
+|---|---|
+| `raw_tickets` | One row per source row, with the original values, `record_id`, `source_file`, and `loaded_at`. |
+| `ticket_rejects` | One row per fatal issue on a source row, including its record ID, reason code, description, and source file. |
+| `run_log` | One entry per successful warehouse build, with timestamps, source files, and reconciled counts. |
+| `dim_area`, `dim_issue`, `dim_state`, `dim_channel` | One row per normalized value, with a dimension key. |
+| `dim_plan` | One row per source plan, with its plan class where recognized. |
+| `dim_date` | One row per creation or completion date used by facts. |
+| `issue_sla_targets` | Issue-level home and business targets in hours. |
+| `fact_tickets` | One row per accepted ticket, with dimension keys, timestamps, resolution hours, and SLA fields. |
+| `daily_area_summary` | Ticket counts by creation date and area, including status and SLA counts. |
+
+### Validation and reconciliation
+
+The builder rejects rows with missing ticket IDs, missing or invalid creation times, invalid completion times, completion before creation, missing areas, or duplicate ticket IDs. A blank completion time is allowed. For duplicate IDs, the first source occurrence is eligible for analysis and later occurrences are rejected.
+
+Raw rows remain available in `raw_tickets`. A row can have multiple reject reasons, so reconcile using distinct rejected record IDs.
+
+```text
+raw row count = accepted fact row count + distinct rejected record count
+```
+
+Issue matching trims whitespace and normalizes case. It does not infer synonyms. Tickets without a matching issue and plan-class target have no SLA target. See [design.md](design.md) for field definitions and parsing rules.
 
 ## Architecture diagram
 
@@ -176,40 +323,6 @@ can deploy the app directly.
 python -m pytest tests/test_measures.py tests/test_dashboard.py tests/test_dashboard_export.py tests/test_asgi.py -q
 ```
 
-## Client findings report and charts
-
-The Week 4 deliverables are in `report/`.
-
-- [Client findings](report/findings.md) summarizes ticket volume, resolution time, backlog and SLA performance, with reporting caveats and recommendations.
-- [CivicPulse report PDF](report/CIVICPULSE%20Report.pdf) provides the formatted report.
-- [Measure review notes](Docs/review_figures.md) and [review SQL](sql/review_figures.sql) document the review figures and queries.
-
-The chart generator reads `data/dashboard_tickets.parquet` and writes these images.
-
-| Chart | Output |
-|---|---|
-| Ticket status breakdown | [chart_1_ticket_status.png](report/chart_1_ticket_status.png) |
-| Resolution time distribution | [chart_2_resolution_time.png](report/chart_2_resolution_time.png) |
-| Monthly ticket volume | [chart_3_monthly_volume.png](report/chart_3_monthly_volume.png) |
-| Top areas by ticket volume | [chart_4_area_volume.png](report/chart_4_area_volume.png) |
-
-To regenerate the charts from the repository root, install the chart and Parquet
-dependencies in the active environment, then run the generator.
-
-```powershell
-python -m pip install matplotlib pyarrow
-python generate_report_charts.py
-```
-
-The resolution histogram trims durations above the 95th percentile. Its
-median and p90 labels describe the trimmed data. Use the dashboard measures
-for full-distribution close-time statistics. The within-target share applies
-to completed tickets with a valid duration and matching SLA target.
-
-The report and review notes include earlier raw-ingest figures. Reconcile them
-with the intended warehouse and current snapshot before reusing them for a
-new reporting period.
-
 ## Open Both DuckDB UIs
 
 After both database files have been created, run:
@@ -236,43 +349,3 @@ Run:
 ```bash
 docker run --rm civicpulse
 ```
-
-## Project Roles
-
-| Role | Assigned Member |
-|---|---|
-| Loader | Harsh P. Patel |
-| Checks | Srushti Masal |
-| Warehouse | Harsh P. Patel |
-| Measures | Harsh P. Patel |
-| Dashboard & Report | Srushti Masal |
-
-## Weekly Task Completion
-
-### Week 1 - 4/4 Tasks Completed
-
-
-- [X] Create a GitHub repo with Python 3.11+ environment, Docker file and one-command pipeline stub
-- [X] Read the client's Business Requirements Document and send the first list of questions to the client contact by day 3
-- [X] Agree the team split of five roles: loader, checks, warehouse, measures, dashboard and report
-- [X] Get the design document approved by day 7, covering DuckDB tables and the row-check reason codes
-
-**Status:** All tasks completed successfully.
-
-### Week 2 - 4/4 Tasks Completed
-
-- [X] Load one monthly file end to end by day 9 with a run log entry recording rows read, loaded and set aside
-- [X] Set aside failing rows with a reason code in a rejects table, never dropping or correcting them
-- [X] Confirm loading the same month twice leaves row counts unchanged, using a repeat-load test
-- [X] Load all twelve monthly files in any order by day 13 with no duplicate rows
-
-**Status:** All 4 tasks completed successfully.
-
-### Week 3 - 4/4 Tasks Completed
-
-- [X] Build fact, dimension and daily tables from documented SQL files stored in the repo ·
-- [X] Agree the measure definitions with the client and record the three review figures with a reproducing query.
-- [X] Publish a Streamlit dashboard with date, category and area filters, a ranked table and trends by day 17.
-- [X] Define volume, median and 90th percentile time to close, open backlog and share closed within the time allowed once each in one module.
-
-**Status:** All 4 tasks completed successfully.
